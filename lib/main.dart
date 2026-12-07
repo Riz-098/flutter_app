@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
-void main() {
-  runApp(const LabApp());
+Future<void> main() async {
+  await SentryFlutter.init(
+    (options) {
+      options.dsn = 'https://c1fb08c8f42c4222916ee275e2d99164@app.glitchtip.com/30352';
+      options.tracesSampleRate = 1.0;
+    },
+    appRunner: () => runApp(const LabApp()),
+  );
 }
 
 class LabApp extends StatelessWidget {
@@ -37,10 +44,32 @@ class _ItemsScreenState extends State<ItemsScreen> {
     });
   }
 
+  Future<void> _sendTestError() async {
+    try {
+      throw Exception('Тестовая ошибка для GlitchTip');
+    } catch (error, stackTrace) {
+      await Sentry.captureException(error, stackTrace: stackTrace);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Тестовая ошибка отправлена в GlitchTip')),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Мобильное приложение (Flutter)')),
+      appBar: AppBar(
+        title: const Text('Мобильное приложение (Flutter)'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.bug_report),
+            tooltip: 'Отправить тестовую ошибку',
+            onPressed: _sendTestError,
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
