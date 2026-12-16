@@ -347,7 +347,7 @@ class FutureBuilderScreen extends StatefulWidget {
 }
 
 class _FutureBuilderScreenState extends State<FutureBuilderScreen> {
-  late Future<List>> _usersFuture;
+  late Future<List<dynamic>> _usersFuture;
 
   @override
   void initState() {
@@ -355,14 +355,13 @@ class _FutureBuilderScreenState extends State<FutureBuilderScreen> {
     _usersFuture = _fetchUsers();
   }
 
-  Future<List>> _fetchUsers() async {
+  Future<List<dynamic>> _fetchUsers() async {
     final response = await http
         .get(Uri.parse('https://jsonplaceholder.typicode.com/users'))
         .timeout(const Duration(seconds: 10));
 
     if (response.statusCode == 200) {
-      final List<dynamic> decoded = jsonDecode(response.body);
-      return decoded.map((e) => Map<String, dynamic>.from(e as Map)).toList();
+      return jsonDecode(response.body) as List<dynamic>;
     }
     throw Exception('Ошибка загрузки: код ${response.statusCode}');
   }
@@ -380,7 +379,7 @@ class _FutureBuilderScreenState extends State<FutureBuilderScreen> {
           ),
         ],
       ),
-      body: FutureBuilder<List>>(
+      body: FutureBuilder<List<dynamic>>(
         future: _usersFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
@@ -409,7 +408,7 @@ class _FutureBuilderScreenState extends State<FutureBuilderScreen> {
             padding: const EdgeInsets.all(12),
             itemCount: users.length,
             itemBuilder: (context, index) {
-              final user = users[index];
+              final user = users[index] as Map<dynamic, dynamic>;
               return Card(
                 child: ListTile(
                   leading: CircleAvatar(child: Text('${user['id']}')),
@@ -435,7 +434,7 @@ class _FutureBuilderScreenState extends State<FutureBuilderScreen> {
 }
 
 class UserDetailScreen extends StatelessWidget {
-  final Map<String, dynamic> userData;
+  final Map<dynamic, dynamic> userData;
   const UserDetailScreen({super.key, required this.userData});
 
   @override
@@ -483,10 +482,10 @@ class UserDetailScreen extends StatelessWidget {
 }
 
 class PostsController extends GetxController {
-  final posts = >[].obs;
-  final isLoading = false.obs;
-  final errorMessage = ''.obs;
-  final requestCount = 0.obs;
+  final RxList<dynamic> posts = <dynamic>[].obs;
+  final RxBool isLoading = false.obs;
+  final RxString errorMessage = ''.obs;
+  final RxInt requestCount = 0.obs;
 
   @override
   void onInit() {
@@ -504,10 +503,7 @@ class PostsController extends GetxController {
           .timeout(const Duration(seconds: 10));
 
       if (response.statusCode == 200) {
-        final List<dynamic> decoded = jsonDecode(response.body);
-        posts.assignAll(
-          decoded.map((e) => Map<String, dynamic>.from(e as Map)).toList(),
-        );
+        posts.assignAll(jsonDecode(response.body) as List<dynamic>);
         requestCount.value++;
       } else {
         errorMessage.value = 'HTTP ошибка: ${response.statusCode}';
@@ -574,7 +570,7 @@ class GetXHttpScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(12),
                 itemCount: controller.posts.length,
                 itemBuilder: (context, index) {
-                  final post = controller.posts[index];
+                  final post = controller.posts[index] as Map<dynamic, dynamic>;
                   return Card(
                     child: ListTile(
                       leading: CircleAvatar(child: Text('${post['id']}')),
