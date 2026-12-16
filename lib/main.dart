@@ -57,9 +57,6 @@ class LabApp extends StatelessWidget {
   }
 }
 
-// =======================================================
-// 1. АВТОРИЗАЦИЯ FIREBASE (GOOGLE + GITHUB)
-// =======================================================
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
 
@@ -192,9 +189,6 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-// =======================================================
-// 2. ГЛАВНЫЙ ЭКРАН (ЗАДАЧИ + GLITCHTIP + NAVIGATOR)
-// =======================================================
 class ItemsScreen extends StatefulWidget {
   final User user;
   const ItemsScreen({super.key, required this.user});
@@ -345,9 +339,6 @@ class _ItemsScreenState extends State<ItemsScreen> {
   }
 }
 
-// =======================================================
-// 3. FUTUREBUILDER + NAVIGATOR (С ЭКРАНОМ ДЕТАЛЕЙ)
-// =======================================================
 class FutureBuilderScreen extends StatefulWidget {
   const FutureBuilderScreen({super.key});
 
@@ -491,9 +482,6 @@ class UserDetailScreen extends StatelessWidget {
   }
 }
 
-// =======================================================
-// 4. GETX + OBS С HTTP-ЗАПРОСОМ
-// =======================================================
 class PostsController extends GetxController {
   final posts = >[].obs;
   final isLoading = false.obs;
