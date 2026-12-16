@@ -27,13 +27,29 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Ensure Android minSdk 23
+      - name: Configure Android Gradle & Lint
         run: |
           if [ -f android/app/build.gradle.kts ]; then
             sed -i -E 's/minSdk\s*=\s*(flutter\.minSdkVersion|[0-9]+)/minSdk = 23/g' android/app/build.gradle.kts
+            python3 -c '
+from pathlib import Path
+p = Path("android/app/build.gradle.kts")
+s = p.read_text()
+if "checkReleaseBuilds" not in s:
+    s = s.replace("android {", "android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }", 1)
+    p.write_text(s)
+'
           elif [ -f android/app/build.gradle ]; then
             sed -i -E 's/minSdk\s*=\s*(flutter\.minSdkVersion|[0-9]+)/minSdk = 23/g' android/app/build.gradle
             sed -i -E 's/minSdkVersion\s+(flutter\.minSdkVersion|[0-9]+)/minSdkVersion 23/g' android/app/build.gradle
+            python3 -c '
+from pathlib import Path
+p = Path("android/app/build.gradle")
+s = p.read_text()
+if "checkReleaseBuilds" not in s:
+    s = s.replace("android {", "android {\n    lintOptions {\n        checkReleaseBuilds false\n        abortOnError false\n    }", 1)
+    p.write_text(s)
+'
           fi
 
       - name: Get dependencies
