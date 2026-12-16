@@ -1,4 +1,4 @@
-name: Build Flutter APK & Web
+name: Build Riz Flutter APK & Web
 
 on:
   push:
@@ -16,10 +16,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
-          distribution: 'zulu'
+          distribution: 'temurin'
           java-version: '17'
 
       - name: Setup Flutter
@@ -27,7 +27,16 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Install dependencies
+      - name: Ensure Android minSdk 23
+        run: |
+          if [ -f android/app/build.gradle.kts ]; then
+            sed -i -E 's/minSdk\s*=\s*(flutter\.minSdkVersion|[0-9]+)/minSdk = 23/g' android/app/build.gradle.kts
+          elif [ -f android/app/build.gradle ]; then
+            sed -i -E 's/minSdk\s*=\s*(flutter\.minSdkVersion|[0-9]+)/minSdk = 23/g' android/app/build.gradle
+            sed -i -E 's/minSdkVersion\s+(flutter\.minSdkVersion|[0-9]+)/minSdkVersion 23/g' android/app/build.gradle
+          fi
+
+      - name: Get dependencies
         run: flutter pub get
 
       - name: Build Release APK
@@ -39,11 +48,8 @@ jobs:
           name: flutter-app-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
 
-      - name: Enable Web support
-        run: flutter create . --platforms=web
-
       - name: Build Web
-        run: flutter build web --release --base-href "/flutter_app/"
+        run: flutter build web --base-href "/flutter_app/"
 
       - name: Push Web to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
