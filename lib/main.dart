@@ -66,9 +66,7 @@ class AuthGate extends StatelessWidget {
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
+          return const Scaffold(body: Center(child: CircularProgressIndicator()));
         }
         if (snapshot.hasData) {
           return ItemsScreen(user: snapshot.data!);
@@ -128,27 +126,17 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.flutter_dash,
-                        size: 56, color: Colors.indigoAccent),
+                    const Icon(Icons.flutter_dash, size: 56, color: Colors.indigoAccent),
                     const SizedBox(height: 16),
-                    const Text(
-                      'Riz Mobile Lab',
-                      style:
-                          TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                    ),
+                    const Text('Riz Mobile Lab', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
-                    const Text(
-                      'Войдите через Google или GitHub (Firebase Auth)',
-                      textAlign: TextAlign.center,
-                    ),
+                    const Text('Войдите через Google или GitHub', textAlign: TextAlign.center),
                     const SizedBox(height: 24),
                     SizedBox(
                       width: double.infinity,
                       height: 48,
                       child: FilledButton.icon(
-                        onPressed: _loading
-                            ? null
-                            : () => _signIn(GoogleAuthProvider()),
+                        onPressed: _loading ? null : () => _signIn(GoogleAuthProvider()),
                         icon: const Icon(Icons.g_mobiledata, size: 28),
                         label: const Text('Войти через Google'),
                       ),
@@ -158,25 +146,15 @@ class _LoginScreenState extends State<LoginScreen> {
                       width: double.infinity,
                       height: 48,
                       child: OutlinedButton.icon(
-                        onPressed: _loading
-                            ? null
-                            : () => _signIn(GithubAuthProvider()),
+                        onPressed: _loading ? null : () => _signIn(GithubAuthProvider()),
                         icon: const Icon(Icons.code),
                         label: const Text('Войти через GitHub'),
                       ),
                     ),
-                    if (_loading) ...[
-                      const SizedBox(height: 16),
-                      const CircularProgressIndicator(),
-                    ],
+                    if (_loading) ...[const SizedBox(height: 16), const CircularProgressIndicator()],
                     if (_error != null) ...[
                       const SizedBox(height: 14),
-                      Text(
-                        _error!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                            color: Colors.redAccent, fontSize: 13),
-                      ),
+                      Text(_error!, textAlign: TextAlign.center, style: const TextStyle(color: Colors.redAccent, fontSize: 13)),
                     ],
                   ],
                 ),
@@ -230,23 +208,14 @@ class _ItemsScreenState extends State<ItemsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final userName =
-        widget.user.displayName ?? widget.user.email ?? 'Пользователь';
+    final userName = widget.user.displayName ?? widget.user.email ?? 'Пользователь';
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Riz Mobile Lab'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.bug_report),
-            tooltip: 'Отправить тестовую ошибку в GlitchTip',
-            onPressed: _sendTestError,
-          ),
-          IconButton(
-            icon: const Icon(Icons.logout),
-            tooltip: 'Выйти',
-            onPressed: () => FirebaseAuth.instance.signOut(),
-          ),
+          IconButton(icon: const Icon(Icons.bug_report), onPressed: _sendTestError),
+          IconButton(icon: const Icon(Icons.logout), onPressed: () => FirebaseAuth.instance.signOut()),
         ],
       ),
       body: Padding(
@@ -268,14 +237,7 @@ class _ItemsScreenState extends State<ItemsScreen> {
                   child: FilledButton.icon(
                     icon: const Icon(Icons.hourglass_bottom),
                     label: const Text('FutureBuilder'),
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const FutureBuilderScreen(),
-                        ),
-                      );
-                    },
+                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FutureBuilderScreen())),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -283,14 +245,7 @@ class _ItemsScreenState extends State<ItemsScreen> {
                   child: FilledButton.tonalIcon(
                     icon: const Icon(Icons.cloud_download),
                     label: const Text('GetX + HTTP'),
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const GetXHttpScreen(),
-                        ),
-                      );
-                    },
+                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const GetXHttpScreen())),
                   ),
                 ),
               ],
@@ -301,35 +256,27 @@ class _ItemsScreenState extends State<ItemsScreen> {
                 Expanded(
                   child: TextField(
                     controller: _controller,
-                    decoration: const InputDecoration(
-                      hintText: 'Новая запись...',
-                      border: OutlineInputBorder(),
-                    ),
+                    decoration: const InputDecoration(hintText: 'Новая запись...', border: OutlineInputBorder()),
                     onSubmitted: (_) => _addItem(),
                   ),
                 ),
                 const SizedBox(width: 8),
-                ElevatedButton(
-                  onPressed: _addItem,
-                  child: const Text('Добавить'),
-                ),
+                ElevatedButton(onPressed: _addItem, child: const Text('Добавить')),
               ],
             ),
             const SizedBox(height: 14),
             Expanded(
               child: ListView.builder(
                 itemCount: _items.length,
-                itemBuilder: (context, index) {
-                  return Card(
-                    child: ListTile(
-                      title: Text(_items[index]),
-                      trailing: IconButton(
-                        icon: const Icon(Icons.delete),
-                        onPressed: () => setState(() => _items.removeAt(index)),
-                      ),
+                itemBuilder: (context, index) => Card(
+                  child: ListTile(
+                    title: Text(_items[index]),
+                    trailing: IconButton(
+                      icon: const Icon(Icons.delete),
+                      onPressed: () => setState(() => _items.removeAt(index)),
                     ),
-                  );
-                },
+                  ),
+                ),
               ),
             ),
           ],
@@ -347,7 +294,7 @@ class FutureBuilderScreen extends StatefulWidget {
 }
 
 class _FutureBuilderScreenState extends State<FutureBuilderScreen> {
-  late Future<List<dynamic>> _usersFuture;
+  Future<dynamic>? _usersFuture;
 
   @override
   void initState() {
@@ -355,74 +302,42 @@ class _FutureBuilderScreenState extends State<FutureBuilderScreen> {
     _usersFuture = _fetchUsers();
   }
 
-  Future<List<dynamic>> _fetchUsers() async {
+  Future<dynamic> _fetchUsers() async {
     final response = await http
         .get(Uri.parse('https://jsonplaceholder.typicode.com/users'))
         .timeout(const Duration(seconds: 10));
-
     if (response.statusCode == 200) {
-      return jsonDecode(response.body) as List<dynamic>;
+      return jsonDecode(response.body);
     }
-    throw Exception('Ошибка загрузки: код ${response.statusCode}');
+    throw Exception('Ошибка: ${response.statusCode}');
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('FutureBuilder + Navigator'),
-        actions: [
-          IconButton(
-            tooltip: 'Обновить',
-            icon: const Icon(Icons.refresh),
-            onPressed: () => setState(() => _usersFuture = _fetchUsers()),
-          ),
-        ],
-      ),
-      body: FutureBuilder<List<dynamic>>(
+      appBar: AppBar(title: const Text('FutureBuilder + Navigator')),
+      body: FutureBuilder<dynamic>(
         future: _usersFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
-            return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text('Ошибка: ${snapshot.error}',
-                      textAlign: TextAlign.center),
-                  const SizedBox(height: 12),
-                  FilledButton(
-                    onPressed: () =>
-                        setState(() => _usersFuture = _fetchUsers()),
-                    child: const Text('Повторить'),
-                  ),
-                ],
-              ),
-            );
+            return Center(child: Text('Ошибка: ${snapshot.error}'));
           }
-
-          final users = snapshot.data ?? [];
+          final users = (snapshot.data as List?) ?? [];
           return ListView.builder(
-            padding: const EdgeInsets.all(12),
             itemCount: users.length,
             itemBuilder: (context, index) {
-              final user = users[index] as Map<dynamic, dynamic>;
+              final user = users[index] as Map;
               return Card(
                 child: ListTile(
-                  leading: CircleAvatar(child: Text('${user['id']}')),
-                  title: Text(user['name']?.toString() ?? ''),
-                  subtitle: Text(user['email']?.toString() ?? ''),
-                  trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => UserDetailScreen(userData: user),
-                      ),
-                    );
-                  },
+                  title: Text('${user['name'] ?? ''}'),
+                  subtitle: Text('${user['email'] ?? ''}'),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => UserDetailScreen(userData: user)),
+                  ),
                 ),
               );
             },
@@ -434,13 +349,13 @@ class _FutureBuilderScreenState extends State<FutureBuilderScreen> {
 }
 
 class UserDetailScreen extends StatelessWidget {
-  final Map<dynamic, dynamic> userData;
+  final Map userData;
   const UserDetailScreen({super.key, required this.userData});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(userData['name']?.toString() ?? 'Детали')),
+      appBar: AppBar(title: Text('${userData['name'] ?? 'Детали'}')),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Card(
@@ -450,27 +365,12 @@ class UserDetailScreen extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  userData['name']?.toString() ?? '',
-                  style: const TextStyle(
-                      fontSize: 22, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 12),
-                Text('Логин: ${userData['username']}'),
-                const SizedBox(height: 6),
-                Text('Email: ${userData['email']}'),
-                const SizedBox(height: 6),
-                Text('Телефон: ${userData['phone']}'),
-                const SizedBox(height: 6),
-                Text('Сайт: ${userData['website']}'),
-                const SizedBox(height: 20),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.arrow_back),
-                    label: const Text('Назад (Navigator.pop)'),
-                  ),
+                Text('Email: ${userData['email'] ?? ''}'),
+                Text('Телефон: ${userData['phone'] ?? ''}'),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Назад'),
                 ),
               ],
             ),
@@ -482,10 +382,9 @@ class UserDetailScreen extends StatelessWidget {
 }
 
 class PostsController extends GetxController {
-  final RxList<dynamic> posts = <dynamic>[].obs;
-  final RxBool isLoading = false.obs;
-  final RxString errorMessage = ''.obs;
-  final RxInt requestCount = 0.obs;
+  final posts = [].obs;
+  final isLoading = false.obs;
+  final requestCount = 0.obs;
 
   @override
   void onInit() {
@@ -495,21 +394,14 @@ class PostsController extends GetxController {
 
   Future<void> fetchPosts() async {
     isLoading.value = true;
-    errorMessage.value = '';
     try {
       final response = await http
-          .get(Uri.parse(
-              'https://jsonplaceholder.typicode.com/posts?_limit=10'))
+          .get(Uri.parse('https://jsonplaceholder.typicode.com/posts?_limit=10'))
           .timeout(const Duration(seconds: 10));
-
       if (response.statusCode == 200) {
-        posts.assignAll(jsonDecode(response.body) as List<dynamic>);
+        posts.assignAll(jsonDecode(response.body) as List);
         requestCount.value++;
-      } else {
-        errorMessage.value = 'HTTP ошибка: ${response.statusCode}';
       }
-    } catch (e) {
-      errorMessage.value = 'Ошибка сети: $e';
     } finally {
       isLoading.value = false;
     }
@@ -521,75 +413,39 @@ class GetXHttpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final PostsController controller = Get.put(PostsController());
-
+    final c = Get.put(PostsController());
     return Scaffold(
       appBar: AppBar(
         title: const Text('GetX + Obs + HTTP'),
-        actions: [
-          IconButton(
-            tooltip: 'Обновить HTTP-запрос',
-            icon: const Icon(Icons.refresh),
-            onPressed: controller.fetchPosts,
-          ),
-        ],
+        actions: [IconButton(icon: const Icon(Icons.refresh), onPressed: c.fetchPosts)],
       ),
-      body: Column(
-        children: [
-          Obx(
-            () => Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              color: Colors.indigo.withValues(alpha: 0.2),
-              child: Text(
-                'Постов: ${controller.posts.length}  |  Успешных HTTP-запросов: ${controller.requestCount.value}',
-              ),
+      body: Obx(() {
+        if (c.isLoading.value) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        return Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(10),
+              child: Text('Постов: ${c.posts.length} | Запросов: ${c.requestCount.value}'),
             ),
-          ),
-          Expanded(
-            child: Obx(() {
-              if (controller.isLoading.value) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              if (controller.errorMessage.isNotEmpty) {
-                return Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(controller.errorMessage.value),
-                      const SizedBox(height: 10),
-                      FilledButton(
-                        onPressed: controller.fetchPosts,
-                        child: const Text('Повторить запрос'),
-                      ),
-                    ],
-                  ),
-                );
-              }
-              return ListView.builder(
-                padding: const EdgeInsets.all(12),
-                itemCount: controller.posts.length,
-                itemBuilder: (context, index) {
-                  final post = controller.posts[index] as Map<dynamic, dynamic>;
+            Expanded(
+              child: ListView.builder(
+                itemCount: c.posts.length,
+                itemBuilder: (context, i) {
+                  final p = c.posts[i] as Map;
                   return Card(
                     child: ListTile(
-                      leading: CircleAvatar(child: Text('${post['id']}')),
-                      title: Text(
-                        post['title']?.toString() ?? '',
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      subtitle: Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text(post['body']?.toString() ?? ''),
-                      ),
+                      title: Text('${p['title'] ?? ''}'),
+                      subtitle: Text('${p['body'] ?? ''}'),
                     ),
                   );
                 },
-              );
-            }),
-          ),
-        ],
-      ),
+              ),
+            ),
+          ],
+        );
+      }),
     );
   }
 }
